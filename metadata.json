@@ -1,0 +1,6 @@
+{
+  "name": "Nexo Asistente",
+  "description": "Asistente virtual personalizable con conexión a Ollama, Hermes, Gemini y APIs externas, comandos de voz, lectura en tiempo real e historial local.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

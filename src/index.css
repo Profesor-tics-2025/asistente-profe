@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --accent: #2563eb;
+  --accent-secondary: #0891b2;
+  --accent-tertiary: #f59e0b;
+  --accent-hover: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --accent-strong: #1e40af;
+  --accent-gradient: linear-gradient(135deg, #2563eb 0%, #0284c7 55%, #0d9488 100%);
+  --canvas-wash-1: rgba(37, 99, 235, 0.24);
+  --canvas-wash-2: rgba(13, 148, 136, 0.20);
+  --canvas-wash-3: rgba(245, 158, 11, 0.16);
+}
+
+.dark {
+  --accent-soft: rgba(59, 130, 246, 0.2);
+  --accent-strong: #93c5fd;
+  --canvas-wash-1: rgba(37, 99, 235, 0.30);
+  --canvas-wash-2: rgba(13, 148, 136, 0.24);
+  --canvas-wash-3: rgba(245, 158, 11, 0.16);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.nexo-bg-mesh {
+  background-image:
+    radial-gradient(circle at 8% 10%, var(--canvas-wash-1), transparent 46%),
+    radial-gradient(circle at 92% 14%, var(--canvas-wash-2), transparent 44%),
+    radial-gradient(circle at 75% 88%, var(--canvas-wash-3), transparent 46%),
+    radial-gradient(circle at 20% 85%, var(--canvas-wash-2), transparent 42%);
+}
+
+.nexo-bg-aurora {
+  background-image:
+    linear-gradient(125deg, var(--canvas-wash-1) 0%, transparent 45%, var(--canvas-wash-2) 100%),
+    radial-gradient(ellipse at 50% 0%, var(--canvas-wash-3), transparent 58%),
+    radial-gradient(ellipse at 15% 100%, var(--canvas-wash-1), transparent 55%);
+}
+
+@keyframes voiceBarBounce {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  transform-origin: center;
+  animation: voiceBarBounce 0.9s ease-in-out infinite;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
